@@ -1,73 +1,84 @@
-# .
+# Portfolio — James Patterson
 
-This template should help get you started developing with Vue 3 in Vite.
+A personal developer portfolio built with **Vue 3**, **TypeScript**, and **Vite**, showcasing my professional experience, technical skills, and software development projects.
 
-## Recommended IDE Setup
+## Overview
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+This project is intended to serve as a central place to showcase my background as a software engineer, highlight my technical capabilities, and demonstrate my approach to modern frontend development.
 
-## Recommended Browser Setup
+The portfolio will incorporate live API integrations to retrieve and display developer-related information, reducing reliance on manually maintained content wherever practical.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Tech Stack
 
-## Type Support for `.vue` Imports in TS
+- **Framework:** Vue 3
+- **Language:** TypeScript
+- **Build Tool:** Vite
+- **State Management:** Pinia
+- **Routing:** Vue Router
+- **Styling:** SCSS
+- **API Integration:** REST APIs
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Planned Features
 
-## Customize configuration
+- **Professional Profile** — Introduction, professional summary, and career background.
+- **Technical Skills** — Dynamic presentation of technologies and development experience.
+- **Developer Activity** — API integrations to retrieve relevant development activity and repository information.
+- **Project Showcase** — Highlights of selected projects, technical implementations, and accomplishments.
+- **Responsive Design** — Layouts optimized for desktop, tablet, and mobile devices.
+- **Animated Background** — A dynamic visual representation of technologies and skills.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Architecture
 
-## Project Setup
+The application follows a separation-of-concerns approach:
 
-```sh
+- **Components:** Responsible for presentation and user interaction.
+- **Services:** Handle API communication and external data retrieval.
+- **Pinia Stores:** Manage shared application state and data transformations.
+- **Composables:** Encapsulate reusable reactive functionality.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/jamespatterson-feswe/portfolio-vue.git
+```
+
+Navigate into the project:
+
+```bash
+cd portfolio-vue
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Start the development server:
 
-```sh
+```bash
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Project Status
 
-```sh
-npm run build
-```
+<badge>In Development</badge>
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+This project is actively being developed. Features and integrations will be added incrementally as the portfolio evolves.
 
-```sh
-npm run test:unit
-```
+## Author
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+**James Patterson**
 
-```sh
-# Install browsers for the first run
-npx playwright install
+Senior Software Engineer
 
-# When testing on CI, must build the project first
-npm run build
-
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+[GitHub](https://github.com/jamespatterson-feswe)
