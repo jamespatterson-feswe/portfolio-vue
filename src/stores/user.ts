@@ -1,21 +1,34 @@
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 
+import type { User } from '@/types/user/user.interface'
+
 import { UserService } from '@/services/user/user.service'
+import { animationSkills } from '@/constants/user/user.constants'
 
 export const useUserStore = defineStore('user', () => {
   const userService = new UserService()
 
   const user = ref({
-    name: '',
+    firstName: '',
+    lastName: '',
+    age: 0,
+    location: '',
+    zip: 0,
     title: '',
-  })
+    skills: [],
+  } as User)
 
-  const description = computed(() => `${user.value.name}, ${user.value.title}`)
+  const name = computed(() => `${user.value.firstName}, ${user.value.lastName}`)
 
-  userService.getUser().then((data) => {
-    user.value = data
-  })
+  userService
+    .getUser()
+    .then((data) => {
+      user.value = data
+    })
+    .catch((error: unknown) => {
+      console.warn(`Error: ${error}`)
+    })
 
-  return { user, description }
+  return { user, name, animationSkills }
 })

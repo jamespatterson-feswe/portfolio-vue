@@ -2,9 +2,11 @@
 import { ref, watch } from 'vue'
 import { useUserStore } from '@/stores/user'
 import { useRoute } from 'vue-router'
+import { CONNECT, MENUS, PATHS } from '@/constants/header/header.constants'
 
 const route = useRoute()
 const userStore = useUserStore()
+
 const isMenuOpen = ref(false)
 
 watch(
@@ -24,51 +26,33 @@ watch(
       aria-label="Toggle navigation"
       @click="isMenuOpen = !isMenuOpen"
     >
-      <span>{{ isMenuOpen ? '✕' : '☰' }}</span>
+      <span>{{ isMenuOpen ? MENUS.close : MENUS.open }}</span>
     </button>
 
     <div class="details">
-      <span>{{ userStore.user.name }}</span>
+      <span>{{ userStore.name }}</span>
     </div>
 
     <nav class="nav desktop-nav">
-      <RouterLink to="/" :class="{ disabled: route.path === '/' }">Home</RouterLink>
-      <RouterLink to="/about" :class="{ disabled: route.path === '/about' }">About</RouterLink>
-      <RouterLink to="/experience" :class="{ disabled: route.path === '/experience' }">
-        Experience
-      </RouterLink>
-      <RouterLink to="/projects" :class="{ disabled: route.path === '/projects' }">
-        Projects
-      </RouterLink>
+      <div v-for="(value, key) in PATHS" :key="key">
+        <RouterLink :to="value?.path" :class="{ disabled: route.path === value?.path }">{{
+          value?.text
+        }}</RouterLink>
+      </div>
     </nav>
 
-    <div class="connect desktop-connect">
-      <a
-        href="mailto:jamespatterson.swe@gmail.com?subject=Portfolio%20Inquiry"
-        class="connect-button"
-      >
-        Let's Connect
-      </a>
-    </div>
-
-    <div class="connect mobile-connect">
-      <a
-        href="mailto:jamespatterson.swe@gmail.com?subject=Portfolio%20Inquiry"
-        class="connect-button"
-      >
-        Let's Connect
+    <div class="connect">
+      <a :href="CONNECT.mailto" class="connect-button">
+        {{ CONNECT.text }}
       </a>
     </div>
 
     <nav v-if="isMenuOpen" class="mobile-nav">
-      <RouterLink to="/" :class="{ disabled: route.path === '/' }">Home</RouterLink>
-      <RouterLink to="/about" :class="{ disabled: route.path === '/about' }">About</RouterLink>
-      <RouterLink to="/experience" :class="{ disabled: route.path === '/experience' }">
-        Experience
-      </RouterLink>
-      <RouterLink to="/projects" :class="{ disabled: route.path === '/projects' }">
-        Projects
-      </RouterLink>
+      <div v-for="(value, key) in PATHS" :key="key">
+        <RouterLink :to="value?.path" :class="{ disabled: route.path === value?.path }">{{
+          value?.text
+        }}</RouterLink>
+      </div>
     </nav>
   </header>
 </template>

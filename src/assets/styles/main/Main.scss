@@ -1,33 +1,40 @@
-.skills-background {
+.main-container {
   width: 100%;
-  min-height: calc(100vh - 64px);
-  position: relative;
+  height: 90vh;
   overflow: hidden;
   background: #151515;
 
-  .skill {
-    position: absolute;
-    top: 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 8px;
-    white-space: nowrap;
-    text-align: center;
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 12px;
-    font-weight: 600;
-    animation: fall linear infinite;
-  }
-}
+  .skills-background {
+    width: 98%;
+    height: 98%;
+    margin: 1%;
+    position: relative;
+    overflow: hidden;
 
-@keyframes fall {
-  from {
-    transform: translateY(-50px) rotate(var(--rotation));
+    .skill {
+      position: absolute;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 8px;
+      white-space: nowrap;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      font-weight: 600;
+      animation: fall linear infinite;
+    }
   }
 
-  to {
-    transform: translateY(100vh) rotate(0deg);
+  @keyframes fall {
+    from {
+      transform: translateY(-50px) rotate(var(--rotation));
+    }
+
+    to {
+      transform: translateY(90vh) rotate(0deg);
+    }
   }
 }
