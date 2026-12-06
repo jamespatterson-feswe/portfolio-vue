@@ -4,10 +4,10 @@ import { useUserStore } from '@/stores/user'
 
 const userStore = useUserStore()
 
-const visibleSkills = computed(() => {
-  return userStore?.user?.skills?.slice(0, 12).map((skill, index) => ({
+const skills = computed(() => {
+  return userStore?.skills?.slice(0, 12).map((skill, index) => ({
     ...skill,
-    ...userStore.animationSkills(index),
+    ...userStore?.animationSkills(index),
   }))
 })
 </script>
@@ -16,7 +16,7 @@ const visibleSkills = computed(() => {
   <div class="main-container">
     <div class="skills-background">
       <div
-        v-for="skill in visibleSkills"
+        v-for="skill in skills"
         :key="skill.name"
         class="skill"
         :style="{

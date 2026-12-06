@@ -2,19 +2,31 @@
 import { ref, watch } from 'vue'
 import { useUserStore } from '@/stores/user'
 import { useRoute } from 'vue-router'
-import { CONNECT, MENUS, PATHS } from '@/constants/header/header.constants'
+
+import RouterLinks from '@/components/router-links/Router-Links.vue'
+
+import { CONNECT, MENUS } from '@/constants/header/header.constants'
 
 const route = useRoute()
 const userStore = useUserStore()
 
 const isMenuOpen = ref(false)
 
+/** monitor existing path | if changed => close menu */
 watch(
   () => route.path,
   () => {
     isMenuOpen.value = false
   },
 )
+
+/**
+ * @description To toggle the menu open/close
+ *
+ * @function toggleMenu
+ * @returns { void }
+ */
+const toggleMenu = () => (isMenuOpen.value = !isMenuOpen.value)
 </script>
 
 <template>
@@ -24,7 +36,7 @@ watch(
       type="button"
       :aria-expanded="isMenuOpen"
       aria-label="Toggle navigation"
-      @click="isMenuOpen = !isMenuOpen"
+      @click="toggleMenu"
     >
       <span>{{ isMenuOpen ? MENUS.close : MENUS.open }}</span>
     </button>
@@ -34,11 +46,11 @@ watch(
     </div>
 
     <nav class="nav desktop-nav">
-      <div v-for="(value, key) in PATHS" :key="key">
-        <RouterLink :to="value?.path" :class="{ disabled: route.path === value?.path }">{{
-          value?.text
-        }}</RouterLink>
-      </div>
+      <RouterLinks />
+    </nav>
+
+    <nav v-if="isMenuOpen" class="mobile-nav">
+      <RouterLinks />
     </nav>
 
     <div class="connect">
@@ -46,14 +58,6 @@ watch(
         {{ CONNECT.text }}
       </a>
     </div>
-
-    <nav v-if="isMenuOpen" class="mobile-nav">
-      <div v-for="(value, key) in PATHS" :key="key">
-        <RouterLink :to="value?.path" :class="{ disabled: route.path === value?.path }">{{
-          value?.text
-        }}</RouterLink>
-      </div>
-    </nav>
   </header>
 </template>
 

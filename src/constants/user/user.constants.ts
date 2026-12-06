@@ -53,6 +53,16 @@ export const USER = {
   ],
 }
 
+export const DEFAULT_USER = {
+  firstName: '',
+  lastName: '',
+  age: 0,
+  location: '',
+  zip: 0,
+  title: '',
+  skills: [],
+}
+
 export const animationSkills = (index: number) => {
   return {
     left: index * (100 / 12) + Math.random() * 3,
