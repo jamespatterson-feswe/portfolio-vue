@@ -92,42 +92,4 @@ const visibleSkills: AnimatedSkill[] = skills.slice(0, 12).map((skill, index) =>
   </div>
 </template>
 
-<style scoped lang="scss">
-.skills-background {
-  width: 100%;
-  min-height: calc(100vh - 64px);
-  position: relative;
-  overflow: hidden;
-  background: #151515;
-
-  .skill {
-    position: absolute;
-    top: 24px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-
-    padding: 8px;
-    white-space: nowrap;
-    text-align: center;
-
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 12px;
-    font-weight: 600;
-
-    animation: fall linear infinite;
-  }
-}
-
-@keyframes fall {
-  from {
-    transform: translateY(-50px) rotate(var(--rotation));
-  }
-
-  to {
-    transform: translateY(100vh) rotate(0deg);
-  }
-}
-</style>
+<style lang="scss" src="@/assets/styles/main/Main.scss"></style>
