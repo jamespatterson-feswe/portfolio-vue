@@ -74,6 +74,7 @@
     text-decoration: none;
     cursor: pointer;
     transition: background 0.2s ease;
+    font-family: inherit;
 
     &:hover {
       background: #333;
@@ -152,6 +153,7 @@
         padding: 8px 10px;
         font-size: 11px;
         white-space: nowrap;
+        font-family: inherit;
       }
     }
 
