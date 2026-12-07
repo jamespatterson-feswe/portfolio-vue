@@ -1,4 +1,4 @@
-import { USER } from '@/constants/user/user.constants'
+import { USER } from '@/constants/user/User.constants'
 import type { User } from '@/types/user/user.interface'
 
 export class UserService {

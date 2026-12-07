@@ -4,7 +4,7 @@ import { defineStore } from 'pinia'
 import type { Skill, User } from '@/types/user/user.interface'
 
 import { UserService } from '@/services/user/user.service'
-import { animationSkills, DEFAULT_USER } from '@/constants/user/user.constants'
+import { animationSkills, DEFAULT_USER } from '@/constants/user/User.constants'
 
 export const useUserStore = defineStore('user', () => {
   const userService = new UserService()
