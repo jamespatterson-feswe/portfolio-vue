@@ -1,0 +1,57 @@
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: flex-start;
+  align-items: center;
+
+  color: white;
+  min-height: 90vh;
+  height: auto;
+  overflow: visible;
+  padding: 32px 0;
+  margin: 0 32px;
+
+  .projects-header {
+    text-align: center;
+
+    margin-bottom: 32px;
+  }
+
+  .projects-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 32px;
+
+    h2 {
+      text-align: center;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 20px;
+
+      a {
+        color: #aaa;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+
+        &:hover {
+          color: white;
+        }
+      }
+    }
+
+    .project-image {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+  }
+}

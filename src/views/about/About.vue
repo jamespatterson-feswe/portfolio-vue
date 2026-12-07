@@ -6,7 +6,6 @@ import { ABOUT_CONSTANTS as about } from '@/constants/about/About.constants'
   <section class="about">
     <header class="about-header">
       <h1>{{ about.header.heading }}</h1>
-      <p>{{ about.header.message }}.</p>
     </header>
 
     <article class="about-content">

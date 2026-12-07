@@ -1,7 +1,6 @@
 export const ABOUT_CONSTANTS = {
   header: {
-    heading: 'About Me',
-    message: 'A little about my background and approach to software engineering.',
+    heading: 'About',
   },
   background: {
     heading: 'My Background',
