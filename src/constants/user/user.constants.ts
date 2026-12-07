@@ -1,3 +1,5 @@
+const _name = 'JamesPatterson'
+
 export const USER = {
   firstName: 'James',
   lastName: 'Patterson',
@@ -5,6 +7,19 @@ export const USER = {
   location: 'Chatworth, Ga',
   zip: 30705,
   title: 'Senior Software Engineer',
+  intro: 'Building scalable, modern web applications with AI-powered solutions',
+  showcasedSkills: 'Angular · React · Vue · TypeScript · JavaScript · Node.js · Express',
+  downloadText: 'Download Resume',
+  downloadType: {
+    pdf: {
+      text: 'PDF',
+      link: `/${_name}.pdf`,
+    },
+    docx: {
+      text: 'DOCx',
+      link: `/${_name}.docx`,
+    },
+  },
   skills: [
     { name: 'Angular', experience: 8 },
     { name: 'AngularJS', experience: 3 },
@@ -60,6 +75,19 @@ export const DEFAULT_USER = {
   location: '',
   zip: 0,
   title: '',
+  intro: '',
+  showcasedSkills: '',
+  downloadText: '',
+  downloadType: {
+    pdf: {
+      text: '',
+      link: '',
+    },
+    docx: {
+      text: '',
+      link: '',
+    },
+  },
   skills: [],
 }
 

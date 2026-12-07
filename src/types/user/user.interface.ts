@@ -5,6 +5,19 @@ export interface User {
   location: string
   zip: number
   title: string
+  intro: string
+  showcasedSkills: string
+  downloadText: string
+  downloadType: {
+    pdf: {
+      text: string
+      link: string
+    }
+    docx: {
+      text: string
+      link: string
+    }
+  }
   skills: Skill[]
 }
 

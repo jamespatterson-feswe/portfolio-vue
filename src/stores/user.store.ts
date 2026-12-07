@@ -13,6 +13,17 @@ export const useUserStore = defineStore('user', () => {
   const skills = ref([] as Skill[])
 
   const name = computed(() => `${user.value.firstName} ${user.value.lastName}`)
+  const introDetails = computed(() => {
+    const { downloadType, title, intro, showcasedSkills, downloadText } = user.value
+
+    return {
+      downloadText,
+      downloadType,
+      intro,
+      showcasedSkills,
+      title,
+    }
+  })
 
   userService
     .getUser()
@@ -26,5 +37,5 @@ export const useUserStore = defineStore('user', () => {
       console.warn(`Error: ${error}`)
     })
 
-  return { user, name, skills, animationSkills }
+  return { introDetails, name, skills, user, animationSkills }
 })
