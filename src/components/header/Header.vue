@@ -5,7 +5,7 @@ import { useRoute } from 'vue-router'
 
 import RouterLinks from '@/components/router-links/Router-Links.vue'
 
-import { CONNECT, MENUS } from '@/constants/header/header.constants'
+import { CONNECT, MENUS } from '@/constants/header/Header.constants'
 
 const route = useRoute()
 const userStore = useUserStore()

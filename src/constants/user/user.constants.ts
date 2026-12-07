@@ -9,14 +9,14 @@ export const USER = {
   title: 'Senior Software Engineer',
   intro: 'Building scalable, modern web applications with AI-powered solutions',
   showcasedSkills: 'Angular · React · Vue · TypeScript · JavaScript · Node.js · Express',
-  downloadText: 'Download Resume',
+  downloadText: 'A closer look at my career',
   downloadType: {
     pdf: {
       text: 'PDF',
       link: `/${_name}.pdf`,
     },
     docx: {
-      text: 'DOCx',
+      text: 'DOC',
       link: `/${_name}.docx`,
     },
   },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { PATHS } from '@/constants/header/header.constants'
+import { PATHS } from '@/constants/header/Header.constants'
 
 const route = useRoute()
 </script>
